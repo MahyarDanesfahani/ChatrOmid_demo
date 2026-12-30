@@ -1,6 +1,6 @@
 // Demo only: forms are answered in the browser. Nothing is stored or sent.
 (function(){
-var B='/chatr-omid-demo/',fa=function(n){return String(n).replace(/\B(?=(\d{3})+$)/g,'٬').replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})};
+var B='/ChatrOmid_demo/',fa=function(n){return String(n).replace(/\B(?=(\d{3})+$)/g,'٬').replace(/\d/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'[d]})};
 var lat=function(s){return(s||'').replace(/[۰-۹]/g,function(d){return'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return'٠١٢٣٤٥٦٧٨٩'.indexOf(d)})};
 var CA={any:'هرجا نیاز بیشتر است',edu:'آموزش',health:'درمان',food:'معیشت',clothes:'پوشاک',skill:'توانمندسازی'},N='<p class="co-test">نسخه نمایشی: چیزی ثبت یا ارسال نشد.</p>';
 function box(f,h){var d=document.createElement('div');d.className='co-done';d.id='co-form';d.setAttribute('role','status');d.innerHTML=h;f.replaceWith(d);d.scrollIntoView({block:'center'});return d}
