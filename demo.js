@@ -289,7 +289,7 @@
     if (subject.length < 2) errors.co_subject = 'موضوع پیام را وارد کنید.';
     if (message.length < 5) errors.co_message = 'متن پیام باید حداقل ۵ نویسه باشد.';
     if (mobile && !validMobile(mobile)) errors.co_mobile = 'شماره موبایل معتبر وارد کنید.';
-    if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) errors.co_email = 'نشانی ایمیل معتبر وارد کنید.';
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.co_email = 'نشانی ایمیل معتبر وارد کنید.';
     if (Object.keys(errors).length) {
       showErrors(form, errors);
       return Promise.resolve();
