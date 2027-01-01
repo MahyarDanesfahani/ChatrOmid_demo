@@ -296,7 +296,7 @@
     }
     var payload = {
       name: name,
-      mobile: digits(mobile).replace(/[\\s-]/g, ''),
+      mobile: digits(mobile).replace(/[\s-]/g, ''),
       email: email,
       subject: subject,
       message: message
