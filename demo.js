@@ -278,6 +278,34 @@
     });
   }
 
+  function submitContact(form) {
+    var errors = {};
+    var name = field(form, 'co_name');
+    var subject = field(form, 'co_subject');
+    var message = field(form, 'co_message');
+    var mobile = field(form, 'co_mobile');
+    var email = field(form, 'co_email');
+    if (name.length < 2) errors.co_name = 'نام خود را وارد کنید.';
+    if (subject.length < 2) errors.co_subject = 'موضوع پیام را وارد کنید.';
+    if (message.length < 5) errors.co_message = 'متن پیام باید حداقل ۵ نویسه باشد.';
+    if (mobile && !validMobile(mobile)) errors.co_mobile = 'شماره موبایل معتبر وارد کنید.';
+    if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) errors.co_email = 'نشانی ایمیل معتبر وارد کنید.';
+    if (Object.keys(errors).length) {
+      showErrors(form, errors);
+      return Promise.resolve();
+    }
+    var payload = {
+      name: name,
+      mobile: digits(mobile).replace(/[\\s-]/g, ''),
+      email: email,
+      subject: subject,
+      message: message
+    };
+    return api('/api/contact', { method: 'POST', body: JSON.stringify(payload) }).then(function () {
+      showResult(form, 'پیام شما ارسال شد', 'پیام شما با موفقیت ثبت شد. از اینکه با مؤسسه چتر امید در ارتباط هستید سپاسگزاریم.');
+    });
+  }
+
   function submitTrack(form) {
     var errors = {};
     var trackingCode = field(form, 'co_code').toUpperCase();
@@ -315,6 +343,7 @@
     else if (kind === 'donate') action = submitDonation(form);
     else if (kind === 'monthly' || kind === 'golden') action = submitCommitment(form, kind);
     else if (kind === 'track') action = submitTrack(form);
+    else if (kind === 'contact') action = submitContact(form);
     else return;
 
     setBusy(form, true);
