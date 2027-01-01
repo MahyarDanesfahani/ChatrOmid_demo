@@ -82,6 +82,19 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <div class="ph"><svg class="cloud c1" viewBox="0 0 240 90" aria-hidden="true"><path fill="currentColor" d="M40 90a34 34 0 0 1 4-68A50 50 0 0 1 134 18a38 38 0 0 1 62 18 28 28 0 0 1 6 54z"/></svg><svg class="cloud c2" viewBox="0 0 240 90" aria-hidden="true"><path fill="currentColor" d="M40 90a34 34 0 0 1 4-68A50 50 0 0 1 134 18a38 38 0 0 1 62 18 28 28 0 0 1 6 54z"/></svg><div class="in"><div><nav class="crumb" aria-label="بازگشت"><a href="/ChatrOmid_demo/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.500L12 4l8 7.500M6.500 10v10h11V10M10 20v-5.500h4V20"/></svg>صفحه اصلی</a><button class="back" type="button" data-home="/ChatrOmid_demo/"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>بازگشت</button></nav><h1>تماس با ما</h1></div><svg class="peek" viewBox="0 0 260 190" aria-hidden="true"><g transform="translate(130 86) scale(.36)"><path fill="#f4b03e" d="M0-230C-130-230-262-130-290 0q62-44 145 0C-138-100-78-186 0-230z"/><path fill="#93c847" d="M0-230C-78-186-138-100-145 0Q-72-44 0 0z"/><path fill="#3b8f45" d="M0-230C78-186 138-100 145 0Q72-44 0 0z"/><path fill="#1d716b" d="M0-230C130-230 262-130 290 0q-62-44-145 0C138-100 78-186 0-230z"/></g><path d="M130 84v72a11 11 0 0 0 22 0" fill="none" stroke="#1c2f4a" stroke-width="5" stroke-linecap="round"/></svg></div></div>
 <div class="in">
 	<div class="body"><p>برای معرفی کودک یا همراهی با مؤسسه، یکی از این فرم‌ها را پر کنید تا با شما تماس بگیریم.</p><p class="acts"><a class="btn" href="/ChatrOmid_demo/refer/">معرفی کودک</a> <a class="btn btn-line" href="/ChatrOmid_demo/join/">عضویت افتخاری</a></p>
+<h2>ارسال پیام به مؤسسه</h2>
+<form class="co-form" id="co-contact" method="post" action="/ChatrOmid_demo/contact/#co-contact" novalidate>
+<input type="hidden" name="co_form" value="contact">
+<div class="co-hp" aria-hidden="true"><label>وب‌سایت <input type="text" name="co_website" tabindex="-1" autocomplete="off"></label></div>
+<div class="co-grid">
+<div class="co-field"><label for="co_contact_name">نام و نام خانوادگی</label><input type="text" name="co_name" id="co_contact_name" autocomplete="name"></div>
+<div class="co-field"><label for="co_contact_mobile">شماره موبایل (اختیاری)</label><input type="text" name="co_mobile" id="co_contact_mobile" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="۰۹۱۲۳۴۵۶۷۸۹"></div>
+<div class="co-field"><label for="co_contact_email">ایمیل (اختیاری)</label><input type="email" name="co_email" id="co_contact_email" autocomplete="email" dir="ltr"></div>
+<div class="co-field"><label for="co_contact_subject">موضوع پیام</label><input type="text" name="co_subject" id="co_contact_subject"></div>
+<div class="co-field co-wide"><label for="co_contact_message">متن پیام</label><textarea rows="5" maxlength="5000" name="co_message" id="co_contact_message"></textarea></div>
+</div>
+<button class="btn" type="submit">ارسال پیام</button>
+</form>
 </div>
 	</div>
 </main>
